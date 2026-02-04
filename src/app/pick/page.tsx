@@ -87,7 +87,7 @@ function PickPage() {
   const remainingWhites = (numWhites as number) - k;
   const toChoose = 5 - k;
   const isFilterValid = k <= 4 && toChoose >= 0 && remainingWhites >= toChoose;
-  let baseTickets = isFilterValid ? (combinations(remainingWhites, toChoose) || 0) * (numReds as number) : 0;
+  const baseTickets = isFilterValid ? (combinations(remainingWhites, toChoose) || 0) * (numReds as number) : 0;
 
   let effectiveTickets = baseTickets;
   if (patternEnabled && pattern.length > 0) {
@@ -278,7 +278,7 @@ function PickPage() {
                         <Button onClick={randomizePattern} variant="outline">Randomize Pattern</Button>
                         <p className="text-sm">
                           This pattern filters generated tickets after all other filters. For every cycle of the pattern,
-                          it keeps tickets where the position is ON and discards where it's OFF.
+                          it keeps tickets where the position is ON and discards where it&apos;s OFF.
                           Example: ON, OFF will keep every other ticket.
                         </p>
                       </>
